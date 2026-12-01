@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourism Map</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="./style.css" type="text/css">
+    <style>
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; height: 100%; width: 100%; font-family: Arial, Helvetica, sans-serif; background: #f7efe3; color: #2f3e2f; }
+        body { display: flex; flex-direction: column; }
+        .header { width: 100%; padding: 16px 24px; background: linear-gradient(90deg, #6b8f5a, #8fae6a); color: white; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .logo { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255, 255, 255, 0.2); font-size: 22px; }
+        .title { font-size: 22px; font-weight: bold; letter-spacing: 0.5px; }
+        .main-layout { flex: 1; display: flex; min-height: 0; }
+        #map { flex: 1; min-height: 0; background: #e9f0e5; }
+        .side-panel { width: 320px; max-width: 34vw; background: linear-gradient(180deg, #f8efe2, #e9dcc7); padding: 20px; border-left: 2px solid #8fa67b; box-shadow: -4px 0 12px rgba(0, 0, 0, 0.08); display: flex; flex-direction: column; gap: 14px; }
+        .side-panel h2 { margin: 0; font-size: 20px; color: #35563b; }
+        .location-name { margin: 0; font-size: 18px; color: #4a5d3d; }
+        .select-label { font-weight: bold; color: #35563b; }
+        select { padding: 10px; border: 1px solid #9fb48c; border-radius: 8px; background: white; color: #2f3e2f; }
+        .side-panel p { margin: 0; line-height: 1.5; color: #4d4d4d; }
+        .info-card { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.75); padding: 12px; border-radius: 10px; }
+        .info-icon { font-size: 22px; }
+        .info-card h3 { margin: 0 0 4px 0; font-size: 15px; color: #35563b; }
+        .info-card p { margin: 0; font-size: 14px; color: #5e5e5e; }
+        .custom-marker { background: transparent; border: none; color: #d9480f; font-size: 24px; }
+        .locate-btn { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: white; color: #2f6b3f; font-size: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); cursor: pointer; }
+        .locate-btn:hover { background: #f1f7e9; }
+        @media (max-width: 900px) { .main-layout { flex-direction: column; } .side-panel { width: 100%; max-width: none; border-left: none; border-top: 2px solid #8fa67b; } }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <div class="logo">
+                <i class="fa-solid fa-person-hiking"></i>
+            </div>
+            <div class="title">Tourism Map</div>
+        </div>
+    </header>
+
+    <main class="main-layout">
+        <section id="map" aria-label="Tourism map"></section>
+
+        <aside class="side-panel">
+            <h2>Current location</h2>
+            <p class="location-name"><strong>Delhi, India</strong></p>
+
+            <label class="select-label" for="locationSelect">Choose a location</label>
+            <select id="locationSelect">
+                <option value="delhi">Delhi, India</option>
+                <option value="mumbai">Mumbai, India</option>
+                <option value="goa">Goa, India</option>
+                <option value="jaipur">Jaipur, India</option>
+            </select>
+
+            <p id="locationDetails">
+                Explore Delhi's heritage sites, markets, and food streets.
+            </p>
+
+            <div class="info-card">
+                <span class="info-icon">🌿</span>
+                <div>
+                    <h3>Selected Area</h3>
+                    <p>Connaught Place</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
